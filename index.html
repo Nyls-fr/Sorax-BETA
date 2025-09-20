@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat GPT</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { width: 70%; padding: 8px; }
+    button { padding: 8px 12px; }
+    #response { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Chat avec GPT</h1>
+  <form id="chatForm">
+    <input type="text" id="message" placeholder="Écris ta question..." required>
+    <button type="submit">Envoyer</button>
+  </form>
+
+  <div id="response"></div>
+
+  <hr>
+  <a href="/download/questions">Télécharger les questions</a> |
+  <a href="/download/reponses">Télécharger les réponses</a>
+
+  <script>
+    const form = document.getElementById("chatForm");
+    const responseDiv = document.getElementById("response");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = document.getElementById("message").value;
+
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ message })
+      });
+
+      const text = await res.text();
+      responseDiv.innerHTML = "<h3>Réponse :</h3><p>" + text + "</p>";
+      document.getElementById("message").value = "";
+    });
+  </script>
+</body>
+</html>
